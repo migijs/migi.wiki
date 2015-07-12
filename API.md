@@ -52,7 +52,7 @@
 * $replace(dom:HtmlElement/String):void 替换掉dom
 
 ##### 拥有的事件
-* DOM 被添加到真实DOM时触发
+* Event.DOM 被添加到真实DOM时触发
 
 #### VirtualDom -> Element
 * set $style:Object 设置样式
@@ -78,11 +78,22 @@
  * 当value为Object时，name标明流动对象的数据名，middleware为中间件处理数据方法，同上Function
 * $bridgeTo(target:Component/EventBus, datas:Object\<key:String, value:String/Function/Object>) 同$bridge，但是调用target的$bridge方法桥接自己
 
+##### 拥有的事件
+* Event.DATA set数据发生变更时触发，两个参数为数据名和触发的对象引用
+
+#### CacheComponent -> Component
+
+##### 拥有的事件
+* Event.CACHE_DATA set数据缓存一定时间后发生变更时触发，参数为数据名
+
 #### util
-* clone(obj:Object):Object 深度clone对象，但忽略Element类型
-* isObject(obj:Object):Boolean 是否是Object类型
-* isString(obj:Object):Boolean 是否是String类型
-* isFunction(obj:Object):Boolean 是否是String类型
-* isNumber(obj:Object):Boolean 是否是String类型
-* isBoolean(obj:Object):Boolean 是否是Boolean类型
-* isDate(obj:Object):Boolean 是否是Date类型
+* clone(obj:*):Object 深度clone对象，但忽略Element类型
+* isObject(obj:*):Boolean 是否是Object类型
+* isString(obj:*):Boolean 是否是String类型
+* isFunction(obj:*):Boolean 是否是String类型
+* isNumber(obj:*):Boolean 是否是String类型
+* isBoolean(obj:*):Boolean 是否是Boolean类型
+* isDate(obj:*):Boolean 是否是Date类型
+* equal（a:*, b:*):boolean 是否全相等，引用类型除了Element类型对比引用外深度对比
+* encodeHtml(s:String, prop:Boolean=false):String html转义，prop为true时为属性只转义双引号
+* joinArray(arr:Array<*>):String 将多维数组拼接成字符串
