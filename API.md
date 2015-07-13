@@ -13,6 +13,7 @@
 * Obj:class get/set数据变动侦听类
 * Cb:class VirtualDom点击侦听类
 * util:Object 内置工具集
+* sort:Function(arr:Array<*>, cb:Function=null):Array 内置的快速排序
 
 #### Event
 * on(id:String/Array\<String>, handle:Function):Event 添加侦听
