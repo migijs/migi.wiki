@@ -53,7 +53,8 @@
 * $replace(dom:HtmlElement/String):void 替换掉dom
 
 ##### 拥有的事件
-* Event.DOM 被添加到真实DOM时触发
+* Event.DOM(fake:Boolean=undefined) 被添加到真实DOM时触发
+ * fake为true时发生在如此环境：父组件有render方法，此时父组件处罚DOM事件，本身虽然未被添加到DOM中但初始化完成，以fake表面这是个假的DOM事件
 
 #### VirtualDom -> Element
 * set $style:Object 设置样式
@@ -80,12 +81,12 @@
 * $bridgeTo(target:Component/EventBus, datas:Object\<key:String, value:String/Function/Object>) 同$bridge，但是调用target的$bridge方法桥接自己
 
 ##### 拥有的事件
-* Event.DATA set数据发生变更时触发，两个参数为数据名和触发的对象引用
+* Event.DATA(key:String, origin:Function) set数据发生变更时触发，两个参数为数据名和触发的对象引用
 
 #### CacheComponent -> Component
 
 ##### 拥有的事件
-* Event.CACHE_DATA set数据缓存一定时间后发生变更时触发，参数为数据名
+* Event.CACHE_DATA(key:String, origin:Function) set数据缓存一定时间后发生变更时触发，参数为数据名和触发的对象引用
 
 #### util
 * clone(obj:*):Object 深度clone对象，但忽略Element类型
