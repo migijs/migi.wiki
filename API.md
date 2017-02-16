@@ -14,7 +14,6 @@
 * Cb:class VirtualDom点击侦听类
 * util:Object 内置工具集
 * sort:Function(arr:Array\<*>, cb:Function=null):Array 内置的快速排序
-* browser:Object 判断浏览器的特性
 
 #### Event
 * on(id:String/Array\<String>, handle:Function):Event 添加侦听
@@ -24,10 +23,9 @@
 
 ##### Event static
 * mix(...obj:Object):void 将Event的方法混入到指定obj上
-* DOM:String='__0' 标明DOM事件
-* DESTROY:String='__1' 标明DESTROY事件
-* DATA:String='__2' 标明DATA事件
-* CACHE_DATA:String='__3' 标明CACHE_DATA事件
+* DOM:String='DOM' 标明DOM事件，当vd和cp被添加到dom时触发
+* DESTROY:String='DESTROY' 标明DESTROY事件，当vd和cp被回收时触发
+* DATA:String='DATA' 标明DATA事件，当cp发生数据变更时触发
 
 #### EventBus -> Event
 * $bridge(target:Component, datas:Object\<key:String, value:String/Function/Object>) 单向数据流动至target组件，datas为键值对，key表明联动数据名，value有3种形式
@@ -100,6 +98,3 @@
 * equal（a:*, b:*):boolean 是否全相等，引用类型除了Element类型对比引用外深度对比
 * encodeHtml(s:String, prop:Boolean=false):String html转义，prop为true时为属性只转义双引号
 * joinArray(arr:Array<*>):String 将多维数组拼接成字符串
-
-#### browser
-* lie:Boolean 是否为IE8。高级浏览器和IE9+均为false
