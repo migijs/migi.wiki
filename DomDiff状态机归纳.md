@@ -43,12 +43,46 @@
 #### TD2DT
 * first记录record。
 * 处理T2D，替换start的Text为Dom，start++为1。
-* 处理D2T，由于之前是T2D，替换start的Dom为Text，start++为2。
+* 处理D2T，由于之前是T2D，替换start的Dom为Text，记录刚才的record。
 
 #### DD2TT
 * 处理D2T，替换start的Dom为Text，first记录record的index为0，start为0。
 * 再次处理D2T，由于之前是D2T，删除start+1的Dom。
 * 记录刚才的record，进行textContent更新。
+
+#### TD2TD
+* first记录record。
+* 检查T2T是否有变化，记录刚才的record，进行textContent更新。
+* 处理D2D，start++为1，替换start的Dom为新Dom，start++为2。
+
+#### DT2TD
+* 处理D2T，替换start的Dom为Text，first记录record的index为0，start为0。
+* 处理T2D，由于之前是D2T，start++为1，替换start的Text为Dom，start++为2。
+
+#### DT2DT
+* 处理D2D，替换start的Dom为新Dom，start++为1。
+* 检查T2T是否有变化，记录刚才的record，进行textContent更新。
+
+#### DD2TT
+* 处理D2T，替换start的Dom为Text，first记录record的index为0，start为0。
+* 处理D2T，由于之前为D2T，删除start+1，记录刚才的record，进行textContent更新。
+
+#### TD2DD
+* first记录record。
+* 处理T2D，替换start的Text为Dom，start++为1。
+* 处理D2D，替换start的Dom为新Dom，start++为2。
+
+#### DT2DD
+* 处理D2D，替换start的Dom为新Dom，start++为1。
+* 处理T2D，由于之前是D2T，替换start的Text为Dom，start++为2。
+
+#### DD2TD
+* 处理D2T，替换start的Dom为Text，first记录record的index为0，start为0。
+* 处理D2D，由于之前是D2T，start++为1，替换start的Dom为新Dom，start++为2。
+
+#### DD2DT
+* 处理D2D，替换start的Dom为新Dom，start++为1。
+* 处理D2T，由于之前为D2T，替换start的Dom为Text，记录刚才的record。
 
 # 扩展部分
 > 没有更改，只有增删。
