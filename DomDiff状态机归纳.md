@@ -10,14 +10,45 @@
 `first`指vd的第一个孩子节点，`index`指vd的索引，`start`指真实Dom索引。
 
 #### TT2TT
-* 第一个T为first，记录record的index为0，start为0。
+* 第一个first，记录record的index为0，start为0。
 * 检查两个T2T内容是否变化，如是，记录刚才的record，进行textContent更新。
 
 #### TT2TD
-* 第一个T为first，记录record的index为0，start为0。
-* 检查第一个T2T内容是否变化，如是，记录刚才的record，进行textContent更新。
-* 第二个T2D由于之前为T2T状态，之前的Text内容可能发生变更，记录刚才的record，进行textContent更新。
+* first记录record。
+* 检查T2T内容是否变化，如是，记录刚才的record，进行textContent更新。
+* T2D由于之前是T2T，之前的Text内容可能发生变更，记录刚才的record，进行textContent更新。
 * 处理T2D，start++为1，插入Dom，start++为2（为方便逻辑处理，start始终停留在Text上，遇到Dom跳到其之后）。
+
+#### TT2DT
+* 记录record。
+* 处理T2D，替换start的Text为Dom，start++为1。
+* T2T由于之前为T2D，Text内容可能发生变更，记录刚才的record，进行textContent更新。
+
+#### TD2TT
+* first记录record。
+* 检查T2T内容是否变化，如是，记录刚才的record，进行textContent更新。
+* D2T由于之前是T2T，之前的Text内容可能发生变更，记录刚才的record，进行textContent更新。
+* 处理D2T，移除start+1的Dom。
+
+#### DT2TT
+* 处理D2T，替换start的Dom为Text，first记录record的index为0，start为0。
+* T2T由于之前是D2T，移除start+1的Text。
+* 记录刚才的record，进行textContent更新。
+
+#### TT2DD
+* first记录record。
+* 处理T2D，替换start的Text为Dom，start++为1。
+* 再次T2D，由于之前也是T2D，插入Dom，start++为2。
+
+#### TD2DT
+* first记录record。
+* 处理T2D，替换start的Text为Dom，start++为1。
+* 处理D2T，由于之前是T2D，替换start的Dom为Text，start++为2。
+
+#### DD2TT
+* 处理D2T，替换start的Dom为Text，first记录record的index为0，start为0。
+* 再次处理D2T，由于之前是D2T，删除start+1的Dom。
+* 记录刚才的record，进行textContent更新。
 
 # 扩展部分
 > 没有更改，只有增删。
